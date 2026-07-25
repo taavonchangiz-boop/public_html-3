@@ -1,0 +1,200 @@
+.club-profile-page {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.club-profile-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: radial-gradient(circle at 50% 0, rgba(14, 165, 233, 0.12), transparent 60%), var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1rem 3rem rgba(0,0,0,0.05);
+}
+
+body.light .club-profile-hero {
+    background: radial-gradient(circle at 50% 0, rgba(14, 165, 233, 0.08), transparent 60%), #ffffff;
+}
+
+.club-profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex: 1;
+}
+
+.club-profile-avatar {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 1.25rem;
+    background: linear-gradient(135deg, var(--acc), var(--acc2));
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 1000;
+    overflow: hidden;
+    box-shadow: 0 0.5rem 1.5rem rgba(14, 165, 233, 0.3);
+    flex-shrink: 0;
+}
+
+.club-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.club-profile-identity h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--txt);
+    font-weight: 1000;
+}
+
+.club-profile-identity p {
+    margin: 0.25rem 0 0 0;
+    color: var(--mut);
+    font-size: 0.9rem;
+}
+
+.club-profile-completion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    min-width: 200px;
+}
+
+.club-profile-completion span {
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: var(--mut);
+}
+
+.club-profile-bar {
+    width: 100%;
+    height: 0.75rem;
+    background: var(--panel2);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.club-profile-bar div {
+    height: 100%;
+    background: var(--ok);
+    border-radius: 999px;
+}
+
+.club-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.4fr);
+    gap: 1.5rem;
+}
+
+.club-profile-card {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.03);
+}
+
+body.light .club-profile-card {
+    background: #ffffff;
+}
+
+.club-profile-card h3 {
+    margin: 0 0 1.25rem 0;
+    font-size: 1.15rem;
+    color: var(--txt);
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.club-profile-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.club-profile-form-full {
+    grid-column: 1 / -1;
+}
+
+.club-profile-form label {
+    font-weight: 800;
+}
+
+.club-profile-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.club-profile-stats {
+    display: grid;
+    gap: 1rem;
+}
+
+.club-profile-stat-box {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.light .club-profile-stat-box {
+    background: #f8fafc;
+}
+
+.club-profile-stat-box span {
+    color: var(--mut);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.club-profile-stat-box b {
+    color: var(--acc);
+    font-size: 1.25rem;
+    font-weight: 1000;
+}
+
+/* اصلاحات رسپانسیو برای حالت موبایل */
+@media (max-width: 980px) {
+    .club-profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .club-profile-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+    
+    .club-profile-identity {
+        flex-direction: column;
+        text-align: center;
+        width: 100%;
+    }
+    
+    .club-profile-completion {
+        width: 100%;
+        align-items: center;
+    }
+
+    .club-profile-form {
+        grid-template-columns: 1fr;
+    }
+}

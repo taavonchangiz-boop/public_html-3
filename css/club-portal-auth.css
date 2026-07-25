@@ -1,0 +1,303 @@
+/* ظاهر حرفه‌ای ورود، ثبت‌نام و تأیید باشگاه مشتریان */
+.portal-guest-card:has(.club-auth-page) {
+    width: min(100%, 78rem) !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.club-auth-page {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.club-auth-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(22rem, 0.92fr);
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.club-auth-hero,
+.club-auth-card,
+.club-auth-mini-card {
+    border: 1px solid var(--line);
+    border-radius: 1.45rem;
+    background: var(--panel);
+    box-shadow: 0 1.2rem 3rem rgba(15, 23, 42, 0.08);
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.dark .club-auth-hero,
+body.dark .club-auth-card,
+body.dark .club-auth-mini-card {
+    box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.22);
+}
+
+.club-auth-hero {
+    position: relative;
+    display: grid;
+    align-content: center;
+    padding: 1.35rem;
+    background:
+        radial-gradient(circle at 8% 0, rgba(16, 185, 129, 0.16), transparent 30%),
+        radial-gradient(circle at 96% 0, rgba(14, 165, 233, 0.18), transparent 34%),
+        linear-gradient(135deg, var(--panel), var(--panel2));
+}
+
+body.light .club-auth-hero {
+    background:
+        radial-gradient(circle at 8% 0, rgba(16, 185, 129, 0.10), transparent 30%),
+        radial-gradient(circle at 96% 0, rgba(14, 165, 233, 0.12), transparent 34%),
+        #ffffff;
+}
+
+.club-auth-hero:after {
+    content: '';
+    position: absolute;
+    left: -5rem;
+    bottom: -6rem;
+    width: 15rem;
+    height: 15rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(124, 58, 237, 0.12));
+    pointer-events: none;
+}
+
+.club-auth-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.club-auth-eyebrow,
+.club-auth-card header span,
+.club-auth-chip {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.35rem;
+    color: #0284c7;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(14, 165, 233, 0.22);
+    border-radius: 999px;
+    padding: 0.22rem 0.72rem;
+    font-size: 0.76rem;
+    line-height: 1.55;
+    font-weight: 1000;
+}
+
+.club-auth-hero h1 {
+    margin: 0.7rem 0 0.25rem;
+    color: var(--txt);
+    font-size: clamp(1.55rem, 3.4vw, 2.65rem);
+    line-height: 1.55;
+    letter-spacing: -0.035rem;
+}
+
+.club-auth-hero p {
+    margin: 0.55rem 0 0;
+    color: var(--mut);
+    font-size: 0.92rem;
+    line-height: 2.05;
+    max-width: 48rem;
+}
+
+.club-auth-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.15rem;
+}
+
+.club-auth-mini-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.7rem;
+    align-items: center;
+    padding: 0.85rem;
+    background: var(--panel2);
+    box-shadow: none;
+}
+
+body.light .club-auth-mini-card {
+    background: #f8fafc;
+}
+
+.club-auth-mini-card i {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--mini-color, var(--acc)) 14%, transparent);
+    color: var(--mini-color, var(--acc));
+    font-style: normal;
+    font-size: 1.25rem;
+}
+
+.club-auth-mini-card b {
+    display: block;
+    color: var(--txt);
+    line-height: 1.75;
+}
+
+.club-auth-mini-card small {
+    display: block;
+    color: var(--mut);
+    line-height: 1.9;
+    margin-top: 0.1rem;
+}
+
+.club-auth-card {
+    padding: 1.1rem;
+}
+
+.club-auth-card header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.club-auth-card header > div {
+    display: grid;
+    gap: 0.42rem;
+}
+
+.club-auth-card h2,
+.club-auth-card h3 {
+    margin: 0;
+    color: var(--txt);
+    line-height: 1.75;
+}
+
+.club-auth-card p {
+    color: var(--mut);
+    margin: 0.25rem 0 0;
+    line-height: 2;
+}
+
+.club-auth-form {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.club-auth-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.club-auth-wide {
+    grid-column: 1 / -1;
+}
+
+.club-auth-form label {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    font-weight: 900;
+}
+
+.club-auth-form input,
+.club-auth-form select,
+.club-auth-form textarea {
+    min-height: 2.9rem;
+    line-height: 1.75;
+}
+
+.club-auth-divider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: center;
+    color: var(--mut);
+    font-size: 0.78rem;
+    font-weight: 900;
+    margin: 1rem 0;
+}
+
+.club-auth-divider:before,
+.club-auth-divider:after {
+    content: '';
+    height: 1px;
+    background: var(--line);
+}
+
+.club-auth-link-row {
+    margin-top: 0.9rem;
+    color: var(--mut);
+    line-height: 1.9;
+    text-align: center;
+}
+
+.club-auth-security {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 1rem;
+    padding: 0.8rem;
+    border: 1px dashed var(--line);
+    border-radius: 1rem;
+    background: var(--panel2);
+    color: var(--mut);
+    line-height: 1.9;
+}
+
+body.light .club-auth-security {
+    background: #f8fafc;
+}
+
+.club-auth-verify-shell {
+    width: min(100%, 34rem);
+    margin: 0 auto;
+}
+
+.club-auth-code-input {
+    text-align: center;
+    font-size: 1.5rem !important;
+    font-weight: 1000;
+    letter-spacing: 0.45rem;
+    direction: ltr;
+}
+
+@media (max-width: 74rem) {
+    .club-auth-shell {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 42rem) {
+    .portal-guest-shell {
+        padding: 0.65rem !important;
+        align-items: start !important;
+    }
+
+    .club-auth-hero,
+    .club-auth-card {
+        border-radius: 1.05rem;
+        padding: 0.9rem;
+    }
+
+    .club-auth-benefits,
+    .club-auth-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .club-auth-wide {
+        grid-column: auto;
+    }
+
+    .club-auth-card header {
+        display: grid;
+    }
+
+    .club-auth-form .btn,
+    .club-auth-card .btn {
+        width: 100%;
+    }
+}

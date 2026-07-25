@@ -1,0 +1,87 @@
+/* ══════════════════════════════════════════════════
+   CSS نمودارهای داشبورد — مشتری‌یار
+   طراحی‌شده برای دسکتاپ، تبلت و موبایل
+   ══════════════════════════════════════════════════ */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0.85rem;
+    margin-bottom: 0.85rem;
+}
+
+.chart-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+body.light .chart-card {
+    background: #ffffff;
+}
+
+.chart-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chart-card-header h3 {
+    font-size: 0.9rem;
+    font-weight: 900;
+    margin: 0;
+}
+
+.chart-card-header small {
+    font-size: 0.7rem;
+    color: var(--mut);
+    font-weight: 600;
+}
+
+.chart-body {
+    flex: 1;
+    min-height: 220px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-body canvas {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.chart-full-width {
+    margin-bottom: 0.85rem;
+}
+
+.chart-full-width .chart-body {
+    min-height: 200px;
+    max-height: 280px;
+}
+
+@media (max-width: 900px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-body {
+        min-height: 180px;
+    }
+}
+
+@media (max-width: 640px) {
+    .chart-body {
+        min-height: 160px;
+    }
+}
+
+body.dark .chart-card {
+    background: #1e293b;
+    border-color: #334155;
+}

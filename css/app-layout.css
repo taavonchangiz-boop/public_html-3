@@ -1,0 +1,1250 @@
+/*
+ * ═══════════════════════════════════════════════════════
+ *  شیوه‌نامهٔ چیدمان اصلی — مشتری‌یار
+ *  شامل: متغیرهای رنگی، سایدبار، نواربالا، کارت‌ها،
+ *  جدول‌ها، فرم‌ها، دکمه‌ها، حالت تاریک/روشن، نقاط شکست
+ *  آخرین به‌روزرسانی: ۱۴۰۵/۰۵/۰۲
+ * ═══════════════════════════════════════════════════════
+ */
+
+/* ─────────── متغیرهای ریشه (پیش‌فرض: روشن) ─────────── */
+:root {
+    --bg: #f4f7fa;
+    --panel: #ffffff;
+    --panel2: #fbfcfd;
+    --line: #e2e8f0;
+    --txt: #1e293b;
+    --mut: #64748b;
+    --acc: #2563eb;
+    --acc2: #3b82f6;
+    --ok: #059669;
+    --warn: #d97706;
+    --bad: #dc2626;
+    --sidebar-w: 15rem;
+    --clock1: #3b82f6;
+    --clock2: #8b5cf6;
+    --glass: rgba(255, 255, 255, 0.9);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --glow-acc: 0 0 8px rgba(37, 99, 235, 0.2);
+    --glow-ok: 0 0 1rem rgba(16, 185, 129, 0.18);
+    --glow-warn: 0 0 1rem rgba(251, 191, 36, 0.18);
+    --glow-bad: 0 0 1rem rgba(239, 68, 68, 0.18);
+}
+
+/* ─────────── حالت تاریک ─────────── */
+body.dark {
+    --bg: #05070a;
+    --panel: #0f121a;
+    --panel2: #0a0d14;
+    --line: #1e2533;
+    --txt: #f1f5f9;
+    --mut: #94a3b8;
+    --acc: #38bdf8;
+    --acc2: #0ea5e9;
+    --ok: #10b981;
+    --warn: #fbbf24;
+    --bad: #ef4444;
+    --clock1: #0ea5e9;
+    --clock2: #a78bfa;
+    --glass: rgba(15, 18, 26, 0.7);
+    --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 0.625rem 1.56rem rgba(0, 0, 0, 0.6);
+    --glow-acc: 0 0 1rem rgba(56, 189, 248, 0.3);
+    --glow-ok: 0 0 1rem rgba(16, 185, 129, 0.3);
+    --glow-warn: 0 0 1rem rgba(251, 191, 36, 0.3);
+    --glow-bad: 0 0 1rem rgba(239, 68, 68, 0.3);
+}
+
+/* ─────────── بازنشانی پایه ─────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--txt);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+    font-family: var(--font-fa, Tahoma, sans-serif);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+    color: var(--acc);
+    text-decoration: none;
+}
+
+/* ═══════════════════ چیدمان اصلی ═══════════════════ */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ═══════════════════ سایدبار ═══════════════════ */
+
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--panel2);
+    border-left: 1px solid var(--line);
+    padding: 1.125rem 0.875rem;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1001;
+    transition: right 0.3s ease;
+}
+
+.brand {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--acc);
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    text-shadow: var(--glow-acc);
+}
+
+.nav a {
+    display: block;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    color: var(--txt);
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--acc);
+    box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.1);
+}
+
+body.light .nav a:hover {
+    background: #eff6ff;
+    color: var(--acc);
+}
+
+body.light .nav a.active {
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-weight: 700;
+    border-right: 4px solid var(--acc);
+    border-radius: 0 0.625rem 0.625rem 0;
+}
+
+.nav-group {
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-radius: 0.875rem;
+    margin-bottom: 0.5rem;
+    background: rgba(15, 23, 42, 0.2);
+    overflow: hidden;
+}
+
+body.light .nav-group {
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.nav-group summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.6875rem 0.75rem;
+    color: var(--txt);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.nav-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-group summary::after {
+    content: '⌄';
+    color: var(--mut);
+    transition: 0.2s;
+}
+
+.nav-group[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.nav-sub {
+    padding: 0 0.5rem 0.5rem;
+}
+
+.nav-sub a {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.8125rem;
+}
+
+.nav-emoji {
+    opacity: 0.9;
+}
+
+/* ═══════════════════ محتوای اصلی ═══════════════════ */
+
+.main {
+    flex: 1;
+    padding: 1rem;
+    overflow-x: hidden;
+    min-width: 0;
+    width: calc(100% - var(--sidebar-w));
+    margin-right: var(--sidebar-w);
+    transition: margin 0.3s ease;
+}
+
+/* ═══════════════════ نوار بالای صفحه (شیشه‌ای) ═══════════════════ */
+
+.topbar {
+    position: sticky;
+    top: 1rem;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 1.35rem;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 1rem 2.5rem rgba(15, 23, 42, 0.07);
+}
+
+body.dark .topbar {
+    background: rgba(16, 28, 46, 0.88);
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.18);
+}
+
+.topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 1000;
+    color: var(--txt);
+}
+
+.topbar-title-icon {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 0.9rem;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--acc2), var(--acc));
+    color: #fff;
+    font-size: 1.2rem;
+    box-shadow: 0 0.5rem 1rem rgba(37, 99, 235, 0.2);
+}
+
+.topbar-title h1 {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 900;
+    line-height: 1.4;
+}
+
+.topbar-title .muted {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.top-tools {
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+/* ═══════════════════ جستجوی سراسری ═══════════════════ */
+
+.global-search {
+    position: relative;
+    min-width: 300px;
+}
+
+.global-search input {
+    padding-right: 38px !important;
+    padding-left: 14px;
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--txt);
+    border-radius: 14px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    transition: 0.2s;
+}
+
+body.dark .global-search input {
+    background: var(--panel2);
+}
+
+.global-search input:focus {
+    border-color: var(--acc);
+    box-shadow: var(--glow-acc);
+    outline: none;
+}
+
+.global-search::before {
+    content: '🔎';
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ═══════════════════ ساعت زنده ═══════════════════ */
+
+.live-clock {
+    font-weight: 900;
+    color: #fff;
+    font-size: 0.86rem;
+    white-space: nowrap;
+    padding: 9px 13px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--clock1), var(--clock2));
+    box-shadow: 0 10px 24px rgba(14, 165, 233, 0.18);
+}
+
+/* ═══════════════════ دکمه‌های آیکنی ═══════════════════ */
+
+.icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--panel2);
+    color: var(--txt);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.icon-btn:hover {
+    background: var(--line);
+    border-color: var(--acc);
+}
+
+.icon-btn.dot[data-count]:not([data-count=""]):not([data-count="۰"])::after {
+    content: attr(data-count);
+    position: absolute;
+    top: -7px;
+    left: -7px;
+    min-width: 19px;
+    height: 19px;
+    border-radius: 99px;
+    background: var(--bad);
+    color: white;
+    font-size: 11px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 5px var(--bad);
+}
+
+/* ═══════════════════ پنل‌های بازشو ═══════════════════ */
+
+.global-results,
+.drop-panel {
+    display: none;
+    position: absolute;
+    top: 3.2rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    z-index: 1000;
+    transition: 0.2s;
+}
+
+.global-results a,
+.drop-panel a,
+.drop-row {
+    display: block;
+    padding: 0.625rem 0.75rem;
+    color: var(--txt);
+    border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+    text-decoration: none;
+}
+
+.global-results a:hover,
+.drop-panel a:hover {
+    background: rgba(128, 128, 128, 0.05);
+    color: var(--acc);
+}
+
+.global-results small,
+.drop-panel small {
+    display: block;
+    color: var(--mut);
+    font-size: 0.75rem;
+}
+
+.drop-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.drop-panel {
+    width: 22rem;
+    right: 0 !important;
+    left: auto !important;
+}
+
+.drop-panel.show {
+    display: block;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-0.625rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ═══════════════════ کارت‌ها و گرید ═══════════════════ */
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.125rem;
+    margin-bottom: 1rem;
+    width: 100%;
+    max-width: 100%;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: rgba(56, 189, 248, 0.3);
+    box-shadow: var(--shadow-md);
+}
+
+body.light .card {
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
+    background: #ffffff;
+}
+
+body.light .card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--acc2);
+}
+
+.grid {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+}
+
+.grid-4 {
+    grid-template-columns: repeat(auto-fit, minmax(11.25rem, 1fr));
+}
+
+.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat .num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--acc);
+    word-break: break-word;
+}
+
+.stat .lbl {
+    color: var(--mut);
+    font-size: 0.8125rem;
+    margin-top: 0.25rem;
+}
+
+/* ═══════════════════ جدول واکنش‌گرا ═══════════════════ */
+
+.table-wrap {
+    overflow-x: auto;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 32.5rem;
+}
+
+th,
+td {
+    text-align: right;
+    padding: 0.6875rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+th {
+    color: var(--mut);
+    font-weight: 500;
+    font-size: 0.8125rem;
+}
+
+/* ═══════════════════ نشان‌ها (Badge) — به‌سبک Monday.com ═══════════════════ */
+
+.badge {
+    display: inline-block;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+}
+
+.b-ok {
+    background: #00C875 !important;
+    color: #fff !important;
+}
+
+.b-warn {
+    background: #ffcb00 !important;
+    color: #000 !important;
+}
+
+.b-bad {
+    background: #dc3232 !important;
+    color: #fff !important;
+}
+
+.b-mut {
+    background: #c4c4c4 !important;
+    color: #000 !important;
+}
+
+/* ═══════════════════ فرم‌ها ═══════════════════ */
+
+input,
+select,
+textarea {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    color: var(--txt);
+    border-radius: 0.625rem;
+    padding: 0.625rem 0.75rem;
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--acc);
+    outline: none;
+    box-shadow: var(--glow-acc);
+}
+
+label {
+    display: block;
+    color: var(--mut);
+    margin-bottom: 0.375rem;
+    font-size: 0.8125rem;
+}
+
+/* ═══════════════════ دکمه‌ها ═══════════════════ */
+
+.btn {
+    background: var(--acc2);
+    color: #ffffff;
+    border: none;
+    border-radius: 0.625rem;
+    padding: 0.625rem 1.125rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.875rem;
+    transition: 0.2s;
+    box-shadow: var(--glow-acc);
+}
+
+.btn:hover {
+    background: var(--acc);
+    transform: translateY(-0.0625rem);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+}
+
+body.light .btn {
+    background: var(--acc);
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+body.light .btn:hover {
+    background: #1d4ed8;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--txt);
+    box-shadow: none;
+}
+
+body.light .btn-ghost {
+    color: #1e293b;
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+/* ═══════════════════ کلاس‌های سودمند ═══════════════════ */
+
+.muted {
+    color: var(--mut);
+}
+
+.email,
+.ltr {
+    color: var(--txt);
+    direction: ltr;
+    unicode-bidi: plaintext;
+}
+
+.email {
+    display: inline-block;
+}
+
+.row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+.empty {
+    color: var(--mut);
+    text-align: center;
+    padding: 1.875rem;
+}
+
+code {
+    background: #0b1220;
+    color: #7dd3fc;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.375rem;
+    direction: ltr;
+    display: inline-block;
+    word-break: break-all;
+}
+
+body.light code {
+    background: #e2e8f0;
+    color: #1e40af;
+}
+
+.timeline li {
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--line);
+    list-style: none;
+}
+
+ul.timeline {
+    padding: 0;
+    margin: 0;
+}
+
+/* ═══════════════════ دکمهٔ منوی موبایل ═══════════════════ */
+
+.menu-btn {
+    display: none;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 1000;
+    display: none;
+    backdrop-filter: blur(2px);
+}
+
+/* ═══════════════════ انتخاب فایل ═══════════════════ */
+
+.file-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    background: var(--panel2);
+    border: 1px dashed var(--line);
+    border-radius: 0.875rem;
+    padding: 0.5rem;
+    margin-top: 0.375rem;
+}
+
+.file-picker input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.file-picker-btn {
+    background: linear-gradient(135deg, var(--acc2), var(--acc));
+    color: #ffffff;
+    border-radius: 0.75rem;
+    padding: 0.5625rem 0.8125rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.file-picker-name {
+    color: var(--mut);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+}
+
+.file-picker-hint {
+    color: var(--mut);
+    font-size: 0.75rem;
+    flex-basis: 100%;
+}
+
+body.light .file-picker {
+    background: #fff;
+    border-color: #cbd5e1;
+}
+
+body.light .file-picker-name,
+body.light .file-picker-hint {
+    color: #475569;
+}
+
+/* ═══════════════════ مرکز اعلان‌های یکپارچه (Monday.com Style) ═══════════════════ */
+
+/*
+ * راه‌حل قطعی مشکل بیرون‌زدگی از صفحه در حالت RTL دسکتاپ:
+ *
+ * مشکل: پنل drop-panel با right: 0 از لبهٔ راست drop-wrap باز می‌شد
+ *        و چون drop-wrap سمت چپ صفحه است، پنل به بیرون از صفحه کشیده می‌شد.
+ *
+ * راه‌حل: left: 0 + right: auto → پنل از لبهٔ چپ drop-wrap به سمت راست
+ *         (داخل صفحه) باز می‌شود و کاملاً در معرض دید قرار می‌گیرد.
+ *
+ * عرض پنل: min(26rem, calc(100vw - 2rem))
+ * یعنی حداکثر ۲۶rem ولی اگر صفحه کوچک‌تر بود، ۲rem از لبه‌ها فاصله دارد.
+ */
+.اعلان-یکپارچه {
+    width: min(26rem, calc(100vw - 2rem)) !important;
+    max-height: 32rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    left: 0 !important;
+    right: auto !important;
+}
+
+.اعلان-یکپارچه::-webkit-scrollbar { width: 4px; }
+.اعلان-یکپارچه::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+
+.سرصفحه-اعلان {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel2);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-radius: 1rem 1rem 0 0;
+}
+
+body.light .سرصفحه-اعلان { background: #f8fafc; }
+
+.سرصفحه-اعلان b {
+    color: var(--txt);
+    font-size: 0.88rem;
+    font-weight: 1000;
+    line-height: 1.55;
+}
+
+.نشان-اعلان {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(239, 68, 68, 0.14);
+    color: var(--bad);
+    font-size: 0.68rem;
+    font-weight: 900;
+    line-height: 1.6;
+}
+
+/* فهرست اعلان‌ها */
+.فهرست-اعلان‌ها {
+    display: flex;
+    flex-direction: column;
+}
+
+.ردیف-اعلان {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.08);
+    text-decoration: none;
+    color: var(--txt);
+    transition: 0.15s;
+    position: relative;
+}
+
+.ردیف-اعلان:last-child { border-bottom: 0; }
+
+.ردیف-اعلان:hover {
+    background: rgba(56, 189, 248, 0.06);
+}
+
+/* نوار رنگی سمت راست برای انواع مختلف */
+.ردیف-اعلان::before {
+    content: '';
+    position: absolute;
+    top: 0.55rem;
+    bottom: 0.55rem;
+    right: 0;
+    width: 0.2rem;
+    border-radius: 999px;
+}
+
+.ردیف-اعلان.urgent::before { background: var(--bad); }
+.ردیف-اعلان.warning::before { background: var(--warn); }
+.ردیف-اعلان.info::before { background: var(--acc); }
+.ردیف-اعلان.normal::before { background: transparent; }
+
+.آیکن-اعلان {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.55rem;
+    background: var(--panel2);
+    font-size: 1rem;
+}
+
+body.light .آیکن-اعلان { background: #f8fafc; }
+
+.متن-اعلان {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.متن-اعلان b {
+    color: var(--txt);
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1.55;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.متن-اعلان small {
+    color: var(--mut);
+    font-size: 0.7rem;
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.برچسب-فوری {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.12rem 0.45rem;
+    border-radius: 0.28rem;
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--bad);
+    font-size: 0.62rem;
+    font-weight: 900;
+    line-height: 1.6;
+    margin-top: 0.2rem;
+}
+
+/* حالت خالی */
+.اعلان-خالی {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.اعلان-خالی span { font-size: 2rem; opacity: 0.6; }
+
+.اعلان-خالی p {
+    margin: 0;
+    color: var(--mut);
+    font-size: 0.8rem;
+    line-height: 1.85;
+}
+
+/* پانوشت با لینک‌های سریع — سه دکمه در یک ردیف مساوی */
+.پانوشت-اعلان {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.6rem 0.85rem;
+    border-top: 1px solid var(--line);
+    background: var(--panel2);
+    flex-wrap: nowrap;
+    position: sticky;
+    bottom: 0;
+    border-radius: 0 0 1rem 1rem;
+    overflow-x: auto;
+}
+
+body.light .پانوشت-اعلان { background: #f8fafc; }
+
+.پانوشت-اعلان a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.38rem 0.55rem;
+    border-radius: 0.4rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--txt);
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.15s;
+    white-space: nowrap;
+    flex: 1;
+    text-align: center;
+}
+
+body.light .پانوشت-اعلان a { background: #ffffff; }
+
+.پانوشت-اعلان a:hover {
+    border-color: var(--acc);
+    color: var(--acc);
+}
+
+/* ═══════════════════ کشوی کناری (Monday.com Style) ═══════════════════ */
+
+.side-drawer {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 50vw;
+    height: 100dvh;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    z-index: 2000;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+}
+
+body.light .side-drawer {
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+}
+
+.side-drawer.open {
+    left: 0;
+}
+
+.drawer-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel2);
+}
+
+body.light .drawer-header {
+    background: #f8fafc;
+}
+
+.drawer-close {
+    cursor: pointer;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--txt);
+}
+
+.drawer-content {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+}
+
+.drawer-content iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1999;
+    display: none;
+    backdrop-filter: blur(2px);
+}
+
+.drawer-overlay.show {
+    display: block;
+}
+
+/* ═══════════════════ حالت ونهی (embed) ═══════════════════ */
+
+body.embed-mode .sidebar,
+body.embed-mode .overlay,
+body.embed-mode .topbar,
+body.embed-mode #adminAssistantFloat,
+body.embed-mode #adminAssistantPanel {
+    display: none !important;
+}
+
+body.embed-mode .layout {
+    display: block;
+    min-height: 100vh;
+}
+
+body.embed-mode .main {
+    padding: 0.75rem;
+    min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════════════════
+ *  نقاط شکست واکنش‌گرا
+ * ═══════════════════════════════════════════════════════ */
+
+/* ── تبلت (تا ۹۸۰px) ── */
+@media (max-width: 980px) {
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        right: -320px !important;
+        bottom: 0 !important;
+        width: 280px !important;
+        height: 100vh !important;
+        z-index: 1001 !important;
+        margin: 0 !important;
+        border-radius: 1.5rem 0 0 1.5rem !important;
+        transition: right 0.3s ease !important;
+    }
+
+    body.menu-open .sidebar {
+        right: 0 !important;
+    }
+
+    body.menu-open .overlay {
+        display: block;
+    }
+
+    .main {
+        padding: 0.75rem !important;
+        width: 100% !important;
+        margin-right: 0 !important;
+    }
+
+    .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        font-size: 1.6rem;
+        color: var(--txt);
+        cursor: pointer;
+        padding: 0 8px;
+        box-shadow: none;
+    }
+}
+
+/* ── کشوی کناری موبایل ── */
+@media (max-width: 768px) {
+    .side-drawer {
+        width: 100vw;
+    }
+}
+
+/* ── موبایل (تا ۷۲۰px) ── */
+@media (max-width: 720px) {
+    body {
+        padding-bottom: 80px;
+    }
+
+    .topbar {
+        flex-direction: row !important;
+        padding: 12px 15px !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        top: 0;
+        margin-bottom: 1rem;
+        border-radius: 0 0 1.35rem 1.35rem;
+        border-top: none;
+    }
+
+    .topbar-title h1,
+    .topbar-title .muted,
+    .topbar-title-icon {
+        display: none !important;
+    }
+
+    .global-search,
+    .live-clock {
+        display: none !important;
+    }
+
+    .top-tools {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        width: auto !important;
+        gap: 10px !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+    }
+
+    .drop-panel {
+        position: fixed !important;
+        top: 75px !important;
+        left: 15px !important;
+        right: 15px !important;
+        width: auto !important;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2) !important;
+        max-height: 75vh !important;
+        overflow-y: auto !important;
+        border-radius: 16px !important;
+        transform: none !important;
+        animation: none !important;
+    }
+
+    .grid,
+    .grid-2 {
+        grid-template-columns: 1fr !important;
+        gap: 0.625rem;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.625rem;
+    }
+
+    .table-wrap {
+        overflow: visible !important;
+    }
+
+    .table-wrap table {
+        min-width: 0 !important;
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+    }
+
+    .table-wrap table thead {
+        display: none;
+    }
+
+    .table-wrap table tbody,
+    .table-wrap table tr,
+    .table-wrap table td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-wrap table tr {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        padding: 0.5rem;
+        margin-bottom: 0.625rem;
+    }
+
+    .table-wrap table td {
+        border: 0 !important;
+        white-space: normal !important;
+        padding: 0.5rem 0.375rem !important;
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        align-items: center;
+        text-align: left;
+        direction: rtl;
+    }
+
+    .table-wrap table td::before {
+        content: attr(data-label);
+        font-weight: 900;
+        color: var(--mut);
+        text-align: right;
+        min-width: 6.5rem;
+        max-width: 45%;
+        font-size: 0.8rem;
+    }
+}
